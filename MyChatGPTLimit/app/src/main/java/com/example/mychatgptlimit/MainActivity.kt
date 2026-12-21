@@ -3,11 +3,14 @@ package com.example.mychatgptlimit
 import android.Manifest
 
 import android.app.Activity
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.SystemClock
 import android.os.Bundle
 import android.provider.Settings
 import android.content.pm.PackageManager
@@ -50,6 +53,14 @@ class MainActivity : Activity() {
                     stopService(Intent(this@MainActivity, LimitOverlayService::class.java))
                     startService(Intent(this@MainActivity, LimitOverlayService::class.java))
                 }
+            }
+            @JavascriptInterface fun scheduleResetReminder(timestamp: Long, label: String) {
+                val trigger = timestamp.coerceAtLeast(System.currentTimeMillis() + 1000L)
+                val intent = Intent(this@MainActivity, ResetReminderReceiver::class.java).putExtra("label", label)
+                val requestCode = if (label == "дневного") 3101 else 3102
+                val pending = PendingIntent.getBroadcast(this@MainActivity, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                val alarm = getSystemService(ALARM_SERVICE) as AlarmManager
+                alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pending)
             }
             @JavascriptInterface fun requestNotifications() {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
