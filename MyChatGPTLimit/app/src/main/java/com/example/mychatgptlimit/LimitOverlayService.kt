@@ -10,7 +10,6 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 
@@ -32,12 +31,6 @@ class LimitOverlayService : Service() {
             setPadding(0, 0, 0, 0)
             background = null
         }
-        val icon = ImageView(this).apply {
-            setImageResource(applicationInfo.icon)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setPadding(1, 1, 2, 1)
-        }
-        root.addView(icon, LinearLayout.LayoutParams(dp(15), dp(18)))
         root.addView(makeBar("daily", prefs.getInt("daily", 75)))
         root.addView(makeBar("weekly", prefs.getInt("weekly", 42)))
         var downRawX = 0f
