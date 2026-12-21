@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="#E6223448">
+    <TextView android:id="@+id/widget_daily" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="День · 75%" android:textColor="#69D5A0" android:textStyle="bold" android:textSize="14sp"/>
+    <TextView android:id="@+id/widget_weekly" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Неделя · 42%" android:textColor="#8EBCF2" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="6dp"/>
+</LinearLayout>
