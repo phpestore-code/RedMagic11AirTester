@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:gravity="center_vertical"
     android:padding="12dp"
-    android:background="#E6223448">
+    android:background="#00172233">
     <TextView android:id="@+id/widget_daily" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="День · 75%" android:textColor="#69D5A0" android:textStyle="bold" android:textSize="13sp"/>
     <ProgressBar android:id="@+id/widget_daily_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:max="100" android:progress="75" android:progressTint="#69D5A0" android:progressBackgroundTint="#445566"/>
     <TextView android:id="@+id/widget_weekly" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Неделя · 42%" android:textColor="#8EBCF2" android:textStyle="bold" android:textSize="13sp" android:layout_marginTop="6dp"/>
