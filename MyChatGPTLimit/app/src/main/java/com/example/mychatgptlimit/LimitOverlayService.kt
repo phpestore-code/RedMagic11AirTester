@@ -21,7 +21,8 @@ class LimitOverlayService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (panel != null) return START_STICKY
+        panel?.let { window?.removeView(it) }
+        panel = null
         window = getSystemService(WINDOW_SERVICE) as WindowManager
         val prefs = getSharedPreferences("limits", MODE_PRIVATE)
         val root = LinearLayout(this).apply {
@@ -54,10 +55,10 @@ class LimitOverlayService : Service() {
             android.graphics.PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = prefs.getInt("overlay_x", dp(88))
+            x = prefs.getInt("overlay_x", 184)
             // Keep the indicator inside the status-bar row, beside the clock.
             // A 23dp offset placed it over the app title on REDMAGIC.
-            y = 0
+            y = dp(6)
         }
         window?.addView(root, params)
         panel = root
