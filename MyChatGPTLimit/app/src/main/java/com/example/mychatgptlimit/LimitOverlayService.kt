@@ -54,7 +54,7 @@ class LimitOverlayService : Service() {
             android.graphics.PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = 86
+            x = getSharedPreferences("limits", MODE_PRIVATE).getInt("overlay_x", 86)
             y = 2
         }
         window?.addView(root, params)
