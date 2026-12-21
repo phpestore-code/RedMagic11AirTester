@@ -23,6 +23,8 @@ class LimitWidgetProvider : AppWidgetProvider() {
                 val views = RemoteViews(context.packageName, R.layout.limit_widget)
                 views.setTextViewText(R.id.widget_daily, "День · $daily%")
                 views.setTextViewText(R.id.widget_weekly, "Неделя · $weekly%")
+                views.setProgressBar(R.id.widget_daily_bar, 100, daily, false)
+                views.setProgressBar(R.id.widget_weekly_bar, 100, weekly, false)
                 val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
                 val pending = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                 views.setOnClickPendingIntent(R.id.widget_root, pending)
