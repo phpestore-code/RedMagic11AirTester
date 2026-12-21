@@ -22,7 +22,7 @@ class MainActivity : Activity() {
         web.webViewClient = WebViewClient()
         web.addJavascriptInterface(object {
             @JavascriptInterface fun openChatGPT() {
-                runOnUiThread { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://chatgpt.com/"))) }
+                runOnUiThread { startActivity(Intent(this@MainActivity, ChatActivity::class.java)) }
             }
             @JavascriptInterface fun enableOverlay() {
                 runOnUiThread {
