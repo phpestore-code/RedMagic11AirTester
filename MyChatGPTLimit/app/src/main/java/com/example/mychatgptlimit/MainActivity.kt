@@ -31,8 +31,10 @@ class MainActivity : Activity() {
                     } else startService(Intent(this@MainActivity, LimitOverlayService::class.java))
                 }
             }
-            @JavascriptInterface fun setOverlayPosition(x: Int) {
-                getSharedPreferences("limits", MODE_PRIVATE).edit().putInt("overlay_x", x.coerceIn(0, 900)).apply()
+            @JavascriptInterface fun setOverlayPosition(x: Int, y: Int) {
+                getSharedPreferences("limits", MODE_PRIVATE).edit()
+                    .putInt("overlay_x", x.coerceIn(0, 900))
+                    .putInt("overlay_y", y.coerceIn(0, 120)).apply()
                 if (Settings.canDrawOverlays(this@MainActivity)) {
                     stopService(Intent(this@MainActivity, LimitOverlayService::class.java))
                     startService(Intent(this@MainActivity, LimitOverlayService::class.java))
