@@ -8,6 +8,7 @@ on:
       - '**.kt'
       - '**.kts'
       - 'app/src/**'
+      - 'arrestmenu/**'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -33,6 +34,15 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
+      - name: Build game menu APK
+        run: gradle --no-daemon :arrestmenu:assembleDebug
+      - name: Upload game menu APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARREST-MENU-ANDROID-debug
+          path: arrestmenu/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
