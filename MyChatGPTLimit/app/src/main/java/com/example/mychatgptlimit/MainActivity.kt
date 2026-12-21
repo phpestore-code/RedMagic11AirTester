@@ -33,12 +33,10 @@ class MainActivity : Activity() {
             }
             @JavascriptInterface fun setOverlayPosition(x: Int) {
                 getSharedPreferences("limits", MODE_PRIVATE).edit().putInt("overlay_x", x.coerceIn(0, 900)).apply()
-                LimitOverlayService.refresh(this@MainActivity)
             }
             @JavascriptInterface fun updateLimits(daily: Int, weekly: Int) {
                 getSharedPreferences("limits", MODE_PRIVATE).edit().putInt("daily", daily.coerceIn(0,100)).putInt("weekly", weekly.coerceIn(0,100)).apply()
                 LimitWidgetProvider.updateAll(this@MainActivity)
-                LimitOverlayService.refresh(this@MainActivity)
             }
             @JavascriptInterface fun notify(message: String) {
                 runOnUiThread {
