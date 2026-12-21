@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.content.pm.PackageManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -46,6 +47,11 @@ class MainActivity : Activity() {
                 if (Settings.canDrawOverlays(this@MainActivity)) {
                     stopService(Intent(this@MainActivity, LimitOverlayService::class.java))
                     startService(Intent(this@MainActivity, LimitOverlayService::class.java))
+                }
+            }
+            @JavascriptInterface fun requestNotifications() {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    runOnUiThread { requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 301) }
                 }
             }
             @JavascriptInterface fun notify(message: String) {
