@@ -55,8 +55,9 @@ class LimitOverlayService : Service() {
         ).apply {
             gravity = Gravity.TOP or Gravity.START
             x = prefs.getInt("overlay_x", dp(88))
-            // Align with the clock baseline inside the status bar, not above it.
-            y = dp(23)
+            // Keep the indicator inside the status-bar row, beside the clock.
+            // A 23dp offset placed it over the app title on REDMAGIC.
+            y = 0
         }
         window?.addView(root, params)
         panel = root
