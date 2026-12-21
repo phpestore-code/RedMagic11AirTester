@@ -1,13 +1,17 @@
 package com.example.mychatgptlimit
 
 import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.core.app.NotificationCompat
 
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,9 +28,28 @@ class MainActivity : Activity() {
                 runOnUiThread {
                     if (!Settings.canDrawOverlays(this@MainActivity)) {
                         startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-                    } else {
-                        startService(Intent(this@MainActivity, LimitOverlayService::class.java))
-                    }
+                    } else startService(Intent(this@MainActivity, LimitOverlayService::class.java))
+                }
+            }
+            @JavascriptInterface fun setOverlayPosition(x: Int) {
+                getSharedPreferences("limits", MODE_PRIVATE).edit().putInt("overlay_x", x.coerceIn(0, 900)).apply()
+                LimitOverlayService.refresh(this@MainActivity)
+            }
+            @JavascriptInterface fun updateLimits(daily: Int, weekly: Int) {
+                getSharedPreferences("limits", MODE_PRIVATE).edit().putInt("daily", daily.coerceIn(0,100)).putInt("weekly", weekly.coerceIn(0,100)).apply()
+                LimitWidgetProvider.updateAll(this@MainActivity)
+                LimitOverlayService.refresh(this@MainActivity)
+            }
+            @JavascriptInterface fun notify(message: String) {
+                runOnUiThread {
+                    val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+                    if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel("limits", "Лимиты", NotificationManager.IMPORTANCE_DEFAULT))
+                    val notification = NotificationCompat.Builder(this@MainActivity, "limits")
+                        .setSmallIcon(android.R.drawable.ic_dialog_info)
+                        .setContentTitle("My ChatGPT Limit")
+                        .setContentText(message.take(120))
+                        .setAutoCancel(true).build()
+                    manager.notify((System.currentTimeMillis() % Int.MAX_VALUE).toInt(), notification)
                 }
             }
         }, "AndroidBridge")
